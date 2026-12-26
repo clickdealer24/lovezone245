@@ -17,13 +17,15 @@ function mountAdHtml(container: HTMLElement, rawHtml: string) {
 
 interface AdSlotProps {
   ads?: SiteAdsSettings;
+  isAdmin?: boolean;
   position: Exclude<keyof SiteAdsSettings, 'enabled' | 'feedEvery' | 'preplaySeconds' | 'global'>;
   className?: string;
 }
 
-export function AdSlot({ ads, position, className = '' }: AdSlotProps) {
+export function AdSlot({ ads, isAdmin = false, position, className = '' }: AdSlotProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const code = ads?.enabled ? ads[position] : '';
+  const enabled = ads?.enabled !== false && !isAdmin;
+  const code = enabled ? ads?.[position] : '';
 
   useEffect(() => {
     const el = ref.current;
@@ -34,7 +36,7 @@ export function AdSlot({ ads, position, className = '' }: AdSlotProps) {
     };
   }, [code]);
 
-  if (!ads?.enabled || !code) return null;
+  if (!enabled || !code) return null;
 
   return (
     <div className={`my-3.5 max-w-full overflow-hidden text-center ${className}`}>
@@ -44,9 +46,10 @@ export function AdSlot({ ads, position, className = '' }: AdSlotProps) {
   );
 }
 
-export function StickyAd({ ads }: { ads?: SiteAdsSettings }) {
+export function StickyAd({ ads, isAdmin = false }: { ads?: SiteAdsSettings; isAdmin?: boolean }) {
   const [closed, setClosed] = useState(false);
-  const code = ads?.enabled ? ads.sticky : '';
+  const enabled = ads?.enabled !== false && !isAdmin;
+  const code = enabled ? ads?.sticky : '';
 
   if (closed || !code) return null;
 
@@ -60,7 +63,7 @@ export function StickyAd({ ads }: { ads?: SiteAdsSettings }) {
       >
         <X className="h-3.5 w-3.5" />
       </button>
-      <AdSlot ads={ads} position="sticky" className="!my-0" />
+      <AdSlot ads={ads} isAdmin={isAdmin} position="sticky" className="!my-0" />
     </div>
   );
 }
@@ -69,7 +72,7 @@ export function useGlobalAd(ads?: SiteAdsSettings) {
   const injectedRef = useRef(false);
 
   useEffect(() => {
-    if (injectedRef.current || !ads?.enabled || !ads.global) return;
+    if (injectedRef.current || ads?.enabled === false || !ads?.global) return;
     injectedRef.current = true;
     const holder = document.createElement('div');
     holder.style.display = 'none';

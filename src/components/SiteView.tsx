@@ -295,7 +295,7 @@ export function SiteView({
       </header>
 
       <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 sm:px-6">
-        <AdSlot ads={settings.ads} position="hero" />
+        <AdSlot ads={settings.ads} isAdmin={isAdmin} position="hero" />
 
         {/* Storefront Split Hero Banner Card (matching Image 1) */}
         <section className="hero-storefront relative mt-5 overflow-hidden rounded-3xl border border-[#eceef2] shadow-[0_14px_38px_rgba(17,24,39,0.08)]">
@@ -501,7 +501,7 @@ export function SiteView({
           ))}
         </section>
 
-        <AdSlot ads={settings.ads} position="top" />
+        <AdSlot ads={settings.ads} isAdmin={isAdmin} position="top" />
 
         {/* Main Collection Header + Search + Segmented Filter Tabs */}
         <div ref={catalogRef} className="mt-9 scroll-mt-20">
@@ -599,9 +599,9 @@ export function SiteView({
                       onOpen={onOpenVideo}
                       onQuickDownload={handleQuickDownload}
                     />
-                    {(idx + 1) % feedEvery === 0 && settings.ads?.enabled && settings.ads.feed && (
+                    {(idx + 1) % feedEvery === 0 && settings.ads?.enabled && settings.ads.feed && !isAdmin && (
                       <div className="col-span-full">
-                        <AdSlot ads={settings.ads} position="feed" className="!my-1" />
+                        <AdSlot ads={settings.ads} isAdmin={isAdmin} position="feed" className="!my-1" />
                       </div>
                     )}
                   </Fragment>
@@ -667,7 +667,7 @@ export function SiteView({
           </aside>
         </div>
 
-        <AdSlot ads={settings.ads} position="bottom" />
+        <AdSlot ads={settings.ads} isAdmin={isAdmin} position="bottom" />
       </main>
 
       {/* Clean Light Footer */}
@@ -712,7 +712,7 @@ export function SiteView({
         </div>
       </footer>
 
-      <StickyAd ads={settings.ads} />
+      <StickyAd ads={settings.ads} isAdmin={isAdmin} />
     </div>
   );
 }

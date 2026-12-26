@@ -58,6 +58,7 @@ interface VideoPlayerPageProps {
   initialVideo?: VideoItem | null;
   settings: SiteSettings;
   user: User | null;
+  isAdmin?: boolean;
   profile: UserProfile | null;
   onClose: () => void;
   onRequireAuth: () => void;
@@ -69,6 +70,7 @@ export function VideoPlayerPage({
   initialVideo,
   settings,
   user,
+  isAdmin = false,
   profile,
   onClose,
   onRequireAuth,
@@ -412,7 +414,7 @@ export function VideoPlayerPage({
       </div>
 
       <div className="mx-auto max-w-[1000px] px-4 pb-24 pt-5">
-        <AdSlot ads={settings.ads} position="playerTop" />
+        <AdSlot ads={settings.ads} isAdmin={isAdmin} position="playerTop" />
 
         {/* Stage (dark cinema screen for comfortable viewing) */}
         <div
@@ -654,7 +656,7 @@ export function VideoPlayerPage({
               </p>
             )}
 
-            <AdSlot ads={settings.ads} position="player" />
+            <AdSlot ads={settings.ads} isAdmin={isAdmin} position="player" />
 
             <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#f3f4f6] pt-4">
               <span className="mr-1 text-sm font-bold text-[#111827]">শেয়ার:</span>
@@ -691,7 +693,7 @@ export function VideoPlayerPage({
               </button>
             </div>
 
-            <AdSlot ads={settings.ads} position="bottom" />
+            <AdSlot ads={settings.ads} isAdmin={isAdmin} position="bottom" />
           </div>
         )}
       </div>

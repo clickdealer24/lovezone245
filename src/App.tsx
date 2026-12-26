@@ -84,8 +84,8 @@ function VidoraApp() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  // Inject global ad script only on the public site
-  useGlobalAd(route.kind === 'admin' ? undefined : settings.ads);
+  // Inject global ad script only on the public site and for non-admin users
+  useGlobalAd(route.kind === 'admin' || isAdmin ? undefined : settings.ads);
 
   // Load settings & videos from Express backend
   const loadSiteData = useCallback(async () => {
@@ -346,6 +346,7 @@ function VidoraApp() {
           initialVideo={videosById[route.videoId] || null}
           settings={settings}
           user={user}
+          isAdmin={isAdmin}
           profile={profile}
           onClose={closeVideo}
           onRequireAuth={() => setAuthMode('in')}
