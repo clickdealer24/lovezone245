@@ -1,0 +1,130 @@
+rules_version = '2';
+
+// VIDORA — Firestore Security Rules for project: viral-bangladeshi-video
+// Copy and publish these rules in: Firebase Console > Firestore Database > Rules
+// Also create a document in collection "admins" with your Auth UID as document ID.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.uid == '9UESmoniD1SmpkIQwRVEzFhChs63' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // Admins collection (read own doc to verify admin UI access; manage manually in Firebase Console)
+    match /admins/{adminUid} {
+      allow read: if isOwner(adminUid) || isAdmin();
+      allow write: if false;
+    }
+
+    // Public site settings (readable by all, writable by admins)
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Videos metadata (public read; admin write; allow incrementing views counter)
+    match /videos/{vid} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views']) &&
+        request.resource.data.views == resource.data.views + 1
+      );
+
+      // Paid video source URL (only readable by admin or a user who purchased it)
+      match /private/{docId} {
+        allow read: if isAdmin() || (
+          isSignedIn() &&
+          exists(/databases/$(database)/documents/purchases/$(request.auth.uid + '_' + vid))
+        );
+        allow write: if isAdmin();
+      }
+    }
+
+    // User profiles
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid) && request.resource.data.balance == 0;
+      allow update: if isAdmin() || (
+        isOwner(uid) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['balance', 'name', 'email']) &&
+        request.resource.data.balance is number &&
+        request.resource.data.balance >= 0 &&
+        request.resource.data.balance <= resource.data.balance
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Deposits
+    match /deposits/{depId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isSignedIn() &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.status == 'pending' &&
+        request.resource.data.amount is number &&
+        request.resource.data.amount > 0;
+      allow update, delete: if isAdmin();
+    }
+
+    // Withdrawals
+    match /withdrawals/{wdId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isSignedIn() &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.status == 'pending' &&
+        request.resource.data.amount is number &&
+        request.resource.data.amount > 0 &&
+        getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.balance ==
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.balance - request.resource.data.amount &&
+        getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.balance >= 0;
+      allow update, delete: if isAdmin();
+    }
+
+    // Purchases (ID format: {uid}_{vid})
+    match /purchases/{purchaseId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isSignedIn() &&
+        request.resource.data.uid == request.auth.uid &&
+        purchaseId == request.auth.uid + '_' + request.resource.data.vid &&
+        request.resource.data.price is number &&
+        request.resource.data.price >= 0 &&
+        request.resource.data.price ==
+          get(/databases/$(database)/documents/videos/$(request.resource.data.vid)).data.price &&
+        getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.balance ==
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.balance - request.resource.data.price &&
+        getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.balance >= 0;
+      allow update, delete: if isAdmin();
+    }
+
+    // Notifications
+    match /notifications/{noteId} {
+      allow read: if resource.data.to == 'all' || isAdmin() || (isSignedIn() && resource.data.to == request.auth.uid);
+      allow write: if isAdmin();
+    }
+
+    // Live chat threads
+    match /chats/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create, update: if isOwner(uid) || isAdmin();
+      allow delete: if isAdmin();
+
+      match /msgs/{msgId} {
+        allow read: if isOwner(uid) || isAdmin();
+        allow create: if (isOwner(uid) && request.resource.data.from == 'user') ||
+          (isAdmin() && request.resource.data.from == 'admin');
+        allow update, delete: if isAdmin();
+      }
+    }
+  }
+}

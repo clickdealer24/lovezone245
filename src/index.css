@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vidora-bg: #f6f7f9;
+  --color-vidora-surface: #ffffff;
+  --color-vidora-ink: #111827;
+  --color-vidora-mut: #6b7280;
+  --color-vidora-red: #dc2626;
+  --color-vidora-orange: #f97316;
+  --color-admin-bg: #1b1123;
+  --color-admin-side: #241630;
+  --color-admin-card: #271834;
+  --color-admin-tx: #f5effa;
+  --color-admin-mut: #b9a7c9;
+  --font-sans: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Playfair Display", "Hind Siliguri", serif;
+}
+
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #111827;
+  --mut: #6b7280;
+  --red: #dc2626;
+  --red-dark: #b91c1c;
+  --orange: #f97316;
+  --ln: #e5e7eb;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #dc2626;
+    outline-offset: 2px;
+  }
+}
+
+/* Public Storefront (Bright white + crimson-red / orange accent) */
+.brand-btn {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #b91c1c 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.24);
+  transition: filter 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.brand-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.brand-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.orange-btn {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  color: #ffffff;
+  box-shadow: 0 5px 14px rgba(234, 88, 12, 0.22);
+  transition: filter 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.orange-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.orange-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.orange-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.hero-storefront {
+  background: linear-gradient(110deg, #f8f9fb 0%, #f1f3f6 52%, #e11d2a 52%, #b91c1c 100%);
+}
+
+@media (max-width: 1023px) {
+  .hero-storefront {
+    background: linear-gradient(155deg, #f8f9fb 0%, #ffffff 58%, #dc2626 58%, #b91c1c 100%);
+  }
+}
+
+.store-card {
+  background: #ffffff;
+  border: 1px solid #eceef2;
+  box-shadow: 0 4px 18px rgba(17, 24, 39, 0.05);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
+}
+
+.store-card:hover {
+  transform: translateY(-2px);
+  border-color: #fecaca;
+  box-shadow: 0 14px 32px rgba(17, 24, 39, 0.09);
+}
+
+/* Admin Panel (Deep plum/eggplant + magenta-violet gradient) */
+.admin-shell {
+  background-color: #1b1123;
+  color: #f5effa;
+  color-scheme: dark;
+  background-image:
+    radial-gradient(900px 520px at 85% -10%, rgba(168, 85, 247, 0.14), transparent 70%),
+    radial-gradient(700px 440px at 10% 100%, rgba(236, 72, 153, 0.1), transparent 70%);
+}
+
+.admin-shell button:focus-visible,
+.admin-shell a:focus-visible,
+.admin-shell input:focus-visible,
+.admin-shell select:focus-visible,
+.admin-shell textarea:focus-visible {
+  outline: 2px solid #c084fc;
+  outline-offset: 2px;
+}
+
+.admin-nav-active {
+  background: linear-gradient(90deg, #ec4899 0%, #a855f7 55%, #7c3aed 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(168, 85, 247, 0.34);
+}
+
+.admin-btn {
+  background: linear-gradient(135deg, #ec4899 0%, #a855f7 55%, #7c3aed 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(168, 85, 247, 0.3);
+  transition: filter 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.admin-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.admin-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.admin-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.admin-card {
+  background: #271834;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 28px rgba(10, 4, 16, 0.35);
+}
+
+.admin-input {
+  background: rgba(15, 8, 22, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f5effa;
+}
+
+.admin-input:focus {
+  border-color: #c084fc;
+}
+
+.vid-skeleton {
+  background: linear-gradient(90deg, #ebedf0 25%, #f4f5f7 50%, #ebedf0 75%);
+  background-size: 200% 100%;
+  animation: vidShimmer 1.3s infinite;
+}
+
+.admin-skeleton {
+  background: linear-gradient(90deg, #271834 25%, #342044 50%, #271834 75%);
+  background-size: 200% 100%;
+  animation: vidShimmer 1.3s infinite;
+}
+
+@keyframes vidShimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes vidPop {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.anim-pop {
+  animation: vidPop 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes bannerInLtr {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes bannerOutLtr {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes bannerInRtl {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes bannerOutRtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.banner-in-ltr {
+  animation: bannerInLtr 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.banner-out-ltr {
+  animation: bannerOutLtr 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.banner-in-rtl {
+  animation: bannerInRtl 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.banner-out-rtl {
+  animation: bannerOutRtl 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

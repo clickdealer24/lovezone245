@@ -1,0 +1,72 @@
+{
+  "settings": {
+    "siteName": "Love♡Zone",
+    "logo": "",
+    "heroBg": "",
+    "heroBanners": [],
+    "heroTitle": "",
+    "heroText": "",
+    "announce": "",
+    "facebook": "",
+    "telegram": "",
+    "youtube": "",
+    "whatsapp": "",
+    "payment": {
+      "bkash": "",
+      "nagad": "",
+      "minDeposit": 0,
+      "minWithdraw": 0
+    },
+    "verify": {
+      "enabled": true,
+      "urls": "https://uplcm.com/4/12575844\nhttps://uplcm.com/4/12575861",
+      "steps": 5,
+      "seconds": 5,
+      "mode": "video",
+      "skipPaid": true,
+      "title": "",
+      "label": "ভেরিফাই করুন",
+      "url": ""
+    },
+    "adblock": {
+      "enabled": false,
+      "mode": "warn",
+      "title": "",
+      "text": ""
+    },
+    "ads": {
+      "enabled": true,
+      "feedEvery": 4,
+      "global": "https://uplcm.com/4/12575861",
+      "hero": "",
+      "top": "",
+      "feed": "",
+      "playerTop": "",
+      "player": "",
+      "preplay": "",
+      "preplaySeconds": 5,
+      "bottom": "",
+      "sticky": ""
+    }
+  },
+  "videos": [
+    {
+      "id": "v_my4n63hs_zve8xl",
+      "title": "কেমন লাগছে আমাকে জান পাখি",
+      "url": "/api/media/videos/1798302980923_2cce5fa7669b.mp4",
+      "downloadUrl": "/api/media/videos/1798302980923_2cce5fa7669b.mp4",
+      "storagePath": "/api/media/videos/1798302980923_2cce5fa7669b.mp4",
+      "platform": "direct",
+      "thumb": "",
+      "thumbAuto": "",
+      "ratio": "16/9",
+      "paid": false,
+      "price": 0,
+      "desc": "",
+      "hidden": false,
+      "allowDownload": true,
+      "views": 3,
+      "createdAt": 1798302989589
+    }
+  ]
+}

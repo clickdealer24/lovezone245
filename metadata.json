@@ -1,0 +1,6 @@
+{
+  "name": "VIDORA",
+  "description": "VIDORA — প্রিমিয়াম ভিডিও প্ল্যাটফর্ম ও অ্যাডমিন প্যানেল। ফ্রি ও পেইড ভিডিও, শর্টস, ওয়ালেট, লাইভ চ্যাট এবং বিজ্ঞাপন ব্যবস্থাপনা।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
