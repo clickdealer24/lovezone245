@@ -221,7 +221,7 @@ export function VideoUploadField({
               />
             </label>
             <p className="text-[11px] text-[#b9a7c9]">
-              ভিডিও আপলোড করলে স্বয়ংক্রিয়ভাবে থাম্বনেইল ও ভিডিওর সাইজ (১৬:৯ বা ৯:১৬) সেট হয়ে যাবে।
+              YouTube, Facebook, Google Drive, Terabox বা সরাসরি ভিডিও লিংক পেস্ট করুন। YouTube লিংক দিলে স্বয়ংক্রিয়ভাবে থাম্বনেইল সেট হয়ে যাবে।
             </p>
           </div>
         </div>

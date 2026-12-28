@@ -67,8 +67,7 @@ export function AdminVideos({ onVideosChanged, onViewHistory }: AdminVideosProps
       return;
     }
     if (mediaKind === 'video' && /youtu\.be|youtube\.com/i.test(trimmedUrl)) {
-      toast('YouTube লিংক সাপোর্টেড নয়। সরাসরি ভিডিও আপলোড বা Drive, Terabox, Facebook লিংক দিন');
-      return;
+      // YouTube links are now fully supported!
     }
     if (isPaid && numericPrice <= 0) {
       toast('পেইড আইটেমের প্রাইস দিন');

@@ -184,6 +184,22 @@ export function parseVideo(u: string): ParsedVideo {
   const url = String(u || '').trim();
   let m: RegExpMatchArray | null = null;
 
+  if (/youtu\.be|youtube\.com/i.test(url)) {
+    let ytId = '';
+    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+    const match = url.match(regExp);
+    if (match && match[2].length === 11) {
+      ytId = match[2];
+    }
+    if (ytId) {
+      return {
+        p: 'youtube',
+        embed: `https://www.youtube.com/embed/${ytId}?autoplay=1&mute=0`,
+        thumb: `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`,
+      };
+    }
+  }
+
   if (/drive\.google\.com/i.test(url)) {
     m = url.match(/\/d\/([\w-]+)/) || url.match(/[?&]id=([\w-]+)/);
     if (m) {
