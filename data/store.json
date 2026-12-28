@@ -35,7 +35,7 @@
       "text": ""
     },
     "ads": {
-      "enabled": true,
+      "enabled": false,
       "feedEvery": 4,
       "global": "https://uplcm.com/4/12575861",
       "hero": "",
